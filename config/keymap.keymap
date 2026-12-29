@@ -57,7 +57,7 @@
             bindings = <
 &none      &none     &none       &none       &none  &none                             &none               &none           &none            &none      &none     &none
 &none      &none     &none       &none       &none  &none                             &none               &msc SCRL_LEFT  &msc SCRL_RIGHT  &none      &none     &none
-&kp LCTRL  &none     &none       &none       &none  &none  &none      &none           &mkp MB4            &mkp MB1        &mkp MB2         &mkp MB3   &none     &none
+&kp LCTRL  &mo 7     &mo 8       &mo 9       &mo 10 &none  &none      &none           &mkp MB4            &mkp MB1        &mkp MB2         &mkp MB3   &none     &none
 &kp LSHFT  &none     &none       &none       &none  &none  &kp GRAVE  &kp TILDE       &mkp MB5            &msc SCRL_DOWN  &msc SCRL_UP     &none      &none     &kp RSHFT
 &kp LGUI   &kp LALT  &kp ESCAPE  &kp DELETE  &none  &none  &none      &kp LANGUAGE_2  &kp LANGUAGE_1      &none           &none            &kp ENTER  &kp RALT  &kp RCTRL
             >;
@@ -99,6 +99,55 @@
             >;
 
             label = "bluetooth";
+        };
+
+        // 7〜10 はトラックボールの減速専用。キーは素通しで、速度は torabo_tsuki_lp_right.overlay で決める
+        layer_7 {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+
+            label = "slow 1/8";
+        };
+
+        layer_8 {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+
+            label = "slow 1/5";
+        };
+
+        layer_9 {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+
+            label = "slow 1/3";
+        };
+
+        layer_10 {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+
+            label = "slow 1/2";
         };
     };
 };

@@ -66,6 +66,9 @@ def relabel(key):
 
 def convert_to_m(data):
     """キーマップを M サイズの 52 キーに絞り、表示を置き換える。"""
+    # 減速専用レイヤー (slow 1/8 など) はキーがすべて素通しなので描かない
+    data["layers"] = {n: k for n, k in data["layers"].items() if not n.startswith("slow ")}
+
     for name, keys in data["layers"].items():
         if len(keys) != L_KEY_COUNT:
             sys.exit(f"レイヤー {name} のキーが {len(keys)} 個です（{L_KEY_COUNT} 個必要）")
