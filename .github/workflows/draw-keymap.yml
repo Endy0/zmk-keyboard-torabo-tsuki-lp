@@ -1,0 +1,43 @@
+name: Draw keymap
+
+on:
+  push:
+    branches: [master]
+    # 図に関係するファイルが変わったときだけ動かす
+    paths:
+      - config/keymap.keymap
+      - boards/shields/torabo_tsuki_lp/torabo_tsuki_lp_layouts.dtsi
+      - keymap-drawer/draw.py
+      - .github/workflows/draw-keymap.yml
+  workflow_dispatch:
+
+# できた図を commit するために書き込みを許可する
+permissions:
+  contents: write
+
+# 続けて push したときは、最新のものだけを残す
+concurrency:
+  group: draw-keymap-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install keymap-drawer==0.23.0
+      - run: python keymap-drawer/draw.py
+      - name: Commit the drawing if it changed
+        run: |
+          git add keymap-drawer/keymap.svg
+          if git diff --cached --quiet; then
+            echo "図に変更はありません"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update keymap drawing"
+          git push
