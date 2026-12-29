@@ -31,6 +31,17 @@ LABELS = {
     "&msc SCRL_DOWN": "wheel ↓",
     "&msc SCRL_LEFT": "wheel ←",
     "&msc SCRL_RIGHT": "wheel →",
+    "Gui+TAB": "タスク ビュー",
+    "Ctl+Gui+LEFT ARROW": "desk ←",
+    "Ctl+Gui+RIGHT ARROW": "desk →",
+    "Ctl+Gui+D": "desk 追加",
+    "Ctl+Gui+F4": "desk 閉じる",
+    "Gui+LEFT ARROW": "snap ←",
+    "Gui+DOWN ARROW": "snap ↓",
+    "Gui+UP ARROW": "snap ↑",
+    "Gui+RIGHT ARROW": "snap →",
+    "Sft+Gui+LEFT ARROW": "画面 ←",
+    "Sft+Gui+RIGHT ARROW": "画面 →",
 }
 
 # キーマップは L サイズの 66 キー分で書かれている。
